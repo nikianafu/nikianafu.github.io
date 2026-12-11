@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Niki Fu's personal portfolio — education, financial research, experience, and competition presentations.">
+  <meta name="description" content="Niki Fu's personal portfolio — education, financial research, project, experience, and competition presentations.">
   <meta name="theme-color" content="#fce8ed">
   <title>Niki Fu | Personal Portfolio</title>
 
@@ -26,7 +26,7 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 115px;
+      scroll-padding-top: 125px;
     }
 
     body {
@@ -107,7 +107,7 @@
     .nav-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 20px;
+      gap: 18px;
     }
 
     .nav-links a {
@@ -131,7 +131,12 @@
     }
 
     .hero {
-      background: linear-gradient(120deg, var(--pink) 0%, var(--pink-light) 60%, var(--yellow) 100%);
+      background: linear-gradient(
+        120deg,
+        var(--pink) 0%,
+        var(--pink-light) 60%,
+        var(--yellow) 100%
+      );
       padding: 72px 0;
       border-bottom: 1px solid var(--line);
     }
@@ -285,10 +290,12 @@
       border: 1px solid #e7c4d0;
       border-radius: 16px;
       padding: 32px;
-      margin-bottom: 26px;
     }
 
-    .featured h3 { font-size: 1.65rem; }
+    .featured h3 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+    }
+
     .featured p:not(.eyebrow) { color: var(--muted); }
 
     .tags {
@@ -375,7 +382,11 @@
     .coursework strong { color: var(--ink); }
 
     .contact {
-      background: linear-gradient(120deg, var(--yellow-light), var(--pink));
+      background: linear-gradient(
+        120deg,
+        var(--yellow-light),
+        var(--pink)
+      );
       text-align: center;
       border-bottom: 1px solid var(--line);
     }
@@ -407,7 +418,7 @@
 
       .nav-links {
         justify-content: center;
-        gap: 14px;
+        gap: 12px;
       }
 
       .nav-links a { font-size: .8rem; }
@@ -440,6 +451,7 @@
     }
 
     @media (max-width: 380px) {
+      html { scroll-padding-top: 160px; }
       .nav-links { gap: 10px; }
       .actions { flex-direction: column; }
       .actions .button { width: 100%; }
@@ -460,7 +472,8 @@
       <a class="brand" href="#top">Niki Fu.</a>
       <div class="nav-links">
         <a href="#about">About</a>
-        <a href="#projects">Projects</a>
+        <a href="#project">Project</a>
+        <a href="#competitions">Competitions</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
         <a href="#contact">Connect</a>
@@ -480,16 +493,17 @@
             in equity research and market research. My interests include
             investment research, asset management, and quantitative finance.
           </p>
+
           <div class="actions">
-            <a class="button gold" href="#projects">Explore my work &rarr;</a>
+            <a class="button gold" href="#project">Explore my project &rarr;</a>
             <a class="button outline"
                href="https://www.linkedin.com/in/niki-fu/"
-               target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
+               target="_blank"
+               rel="noopener noreferrer">LinkedIn &nearr;</a>
           </div>
         </div>
 
         <aside class="profile" aria-label="Portrait and profile highlights">
-          <!-- Upload this photo into the same folder as index.html. -->
           <img
             class="profile-photo"
             src="./FU_Chi_Ki_Photo.jpg"
@@ -500,9 +514,14 @@
           >
 
           <small>Education</small>
-          <p>Bachelor of Economics and Finance<br>HKU · Expected June 2027</p>
+          <p>
+            Bachelor of Economics and Finance<br>
+            HKU · Expected June 2027
+          </p>
+
           <small>Academic recognition</small>
           <p>Dean’s Honours List<br>2023–24 &amp; 2024–25</p>
+
           <small>Professional learning</small>
           <p>Passed CFA Level I</p>
         </aside>
@@ -513,7 +532,10 @@
       <div class="container two-columns">
         <div>
           <p class="eyebrow">01 / About me</p>
-          <h2 id="about-title">A foundation in finance.<br>A curiosity for data.</h2>
+          <h2 id="about-title">
+            A foundation in finance.<br>A curiosity for data.
+          </h2>
+
           <div class="muted">
             <p>
               I am pursuing a Bachelor of Economics and Finance at the
@@ -549,44 +571,74 @@
       </div>
     </section>
 
-    <section id="projects" class="white-section" aria-labelledby="projects-title">
+    <section id="project"
+             class="white-section"
+             aria-labelledby="project-title">
       <div class="container">
-        <p class="eyebrow">02 / Selected work</p>
-        <h2 id="projects-title">Research &amp; competitions</h2>
+        <p class="eyebrow">02 / Research &amp; analysis</p>
+        <h2 id="project-title">Project</h2>
         <p class="intro">
-          Explore my academic research and presentations developed
-          with my competition teams.
+          Financial research combining data, programming, and empirical analysis.
+          Explore the live report and the code behind my project.
         </p>
 
-        <article class="featured">
-          <p class="eyebrow">Featured research project</p>
-          <h3>Corporate Innovation &amp; Stock Returns</h3>
+        <article class="featured" aria-labelledby="innovation-project-title">
+          <p class="eyebrow">ACCT3112 · Final project</p>
+          <h3 id="innovation-project-title">
+            Corporate Innovation &amp; Stock Returns
+          </h3>
+
           <p>
-            An R-based empirical research project examining corporate patent
-            intensity and subsequent stock returns, using Compustat and
-            CRSP data accessed through WRDS.
-          </p>
-          <p>
-            Read the published report for the analysis and results,
-            or explore the GitHub repository for code and documentation.
+            An R-based empirical research project by Chi Ki Fu and
+            Chun Man Jonathan Chan examining whether corporate patent
+            activity and innovative efficiency predict subsequent stock returns.
           </p>
 
-          <div class="tags">
+          <p>
+            Using WRDS US Patents, Compustat, and CRSP data, we construct
+            innovation measures, form portfolios, and estimate return
+            regressions. The analysis compares raw and market-adjusted
+            performance and includes bootstrap inference and industry checks.
+          </p>
+
+          <p>
+            The findings provide selective evidence of return predictability,
+            rather than a universal innovation premium. Results depend on
+            how innovation is measured and which model is used; they do not
+            establish causation or fully risk-adjusted outperformance.
+          </p>
+
+          <div class="tags" aria-label="Project tools and topics">
             <span class="tag">R</span>
             <span class="tag">Empirical finance</span>
             <span class="tag">Corporate innovation</span>
+            <span class="tag">Portfolio analysis</span>
             <span class="tag">WRDS · Compustat · CRSP</span>
           </div>
 
           <div class="actions">
             <a class="button"
-               href="https://nikianafu.github.io/Corporate-innovation-stock-returns/"
-               target="_blank" rel="noopener noreferrer">View live report &nearr;</a>
+               href="https://nikianafu.github.io/Corporate-innovation-stock-returns/Corporate-innovation-stock-returns.html"
+               target="_blank"
+               rel="noopener noreferrer">View live report &nearr;</a>
+
             <a class="button outline"
                href="https://github.com/nikianafu/Corporate-innovation-stock-returns"
-               target="_blank" rel="noopener noreferrer">View GitHub repository &nearr;</a>
+               target="_blank"
+               rel="noopener noreferrer">View GitHub repository &nearr;</a>
           </div>
         </article>
+      </div>
+    </section>
+
+    <section id="competitions" aria-labelledby="competitions-title">
+      <div class="container">
+        <p class="eyebrow">03 / Competitions</p>
+        <h2 id="competitions-title">Teamwork &amp; competition.</h2>
+        <p class="intro">
+          Presentations developed with my competition teams across
+          investment analysis, asset management, and quantitative trading.
+        </p>
 
         <div class="two-columns">
           <article class="card">
@@ -596,16 +648,28 @@
               Team: Jimmy Diamond Holdings. Explore our case presentations
               from the first, second, and final rounds.
             </p>
+
             <div class="slide-links">
               <a href="https://drive.google.com/file/d/1at2xcjcBMSpqyltPAD8SDI1u3wtDr_7J/view"
-                 target="_blank" rel="noopener noreferrer"
-                 aria-label="View JPMorganChase challenge Round 1 presentation">Round 1 &nearr;</a>
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 aria-label="View JPMorganChase challenge Round 1 presentation">
+                Round 1 &nearr;
+              </a>
+
               <a href="https://drive.google.com/file/d/198nBAAB6aI2WgYlwJJIT9168fqdtIuir/view"
-                 target="_blank" rel="noopener noreferrer"
-                 aria-label="View JPMorganChase challenge Round 2 presentation">Round 2 &nearr;</a>
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 aria-label="View JPMorganChase challenge Round 2 presentation">
+                Round 2 &nearr;
+              </a>
+
               <a href="https://drive.google.com/file/d/1B-MCKrq0reVW1uI2PacpVV6F_LrlbJAv/view"
-                 target="_blank" rel="noopener noreferrer"
-                 aria-label="View JPMorganChase challenge final round presentation">Final round &nearr;</a>
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 aria-label="View JPMorganChase challenge final round presentation">
+                Final round &nearr;
+              </a>
             </div>
           </article>
 
@@ -616,18 +680,22 @@
               Singapore vs Hong Kong Quant Trading Hackathon.
               Team 47 — The Eminence. Explore our Crypto Quant Pitch Deck.
             </p>
+
             <div class="slide-links">
               <a href="https://drive.google.com/file/d/1KMU77wJ3OH6G7VtqOHN-nbXugxh4Oykk/view"
-                 target="_blank" rel="noopener noreferrer">View pitch deck &nearr;</a>
+                 target="_blank"
+                 rel="noopener noreferrer">View pitch deck &nearr;</a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="experience" aria-labelledby="experience-title">
+    <section id="experience"
+             class="white-section"
+             aria-labelledby="experience-title">
       <div class="container">
-        <p class="eyebrow">03 / Experience &amp; involvement</p>
+        <p class="eyebrow">04 / Experience &amp; involvement</p>
         <h2 id="experience-title">Learning through practice.</h2>
 
         <article class="experience-row">
@@ -648,6 +716,7 @@
           </div>
           <div>
             <h3>Market Research Placement Analyst</h3>
+            <p class="muted">Financial Market Team</p>
           </div>
         </article>
 
@@ -664,9 +733,9 @@
       </div>
     </section>
 
-    <section id="skills" class="white-section" aria-labelledby="skills-title">
+    <section id="skills" aria-labelledby="skills-title">
       <div class="container">
-        <p class="eyebrow">04 / Technical skills</p>
+        <p class="eyebrow">05 / Technical skills</p>
         <h2 id="skills-title">Tools for financial analysis.</h2>
         <p class="intro">
           Programming, financial data platforms, and visualization tools.
@@ -708,14 +777,38 @@
         <article class="coursework" aria-labelledby="coursework-title">
           <h3 id="coursework-title">Relevant Courses</h3>
           <ul>
-            <li><strong>FINA2390:</strong> Financial Programming and Databases (Python language)</li>
-            <li><strong>ACCT3112:</strong> Accounting Data Management and Analytics (R language)</li>
-            <li><strong>FINA3385:</strong> ESG Investing and Sustainable Banking</li>
-            <li><strong>ECON2220:</strong> Intermediate Macroeconomics</li>
-            <li><strong>ACCT2102:</strong> Intermediate Financial Accounting I</li>
-            <li><strong>FINA2382:</strong> Real Estate Finance</li>
-            <li><strong>FINA2322:</strong> Derivatives</li>
-            <li><strong>FINA2320:</strong> Investments and Portfolio Analysis</li>
+            <li>
+              <strong>ACCT3112:</strong>
+              Accounting Data Management and Analytics (R language)
+            </li>
+            <li>
+              <strong>FINA2390:</strong>
+              Financial Programming and Databases (Python language)
+            </li>
+            <li>
+              <strong>FINA3385:</strong>
+              ESG Investing and Sustainable Banking
+            </li>
+            <li>
+              <strong>ECON2220:</strong>
+              Intermediate Macroeconomics
+            </li>
+            <li>
+              <strong>ACCT2102:</strong>
+              Intermediate Financial Accounting I
+            </li>
+            <li>
+              <strong>FINA2382:</strong>
+              Real Estate Finance
+            </li>
+            <li>
+              <strong>FINA2322:</strong>
+              Derivatives
+            </li>
+            <li>
+              <strong>FINA2320:</strong>
+              Investments and Portfolio Analysis
+            </li>
           </ul>
         </article>
       </div>
@@ -723,16 +816,20 @@
 
     <section id="contact" class="contact" aria-labelledby="contact-title">
       <div class="container">
-        <p class="eyebrow">05 / Connect</p>
+        <p class="eyebrow">06 / Connect</p>
         <h2 id="contact-title">Let’s connect.</h2>
         <p>Find me on LinkedIn or explore my research and code on GitHub.</p>
+
         <div class="actions">
           <a class="button gold"
              href="https://www.linkedin.com/in/niki-fu/"
-             target="_blank" rel="noopener noreferrer">Connect on LinkedIn &nearr;</a>
+             target="_blank"
+             rel="noopener noreferrer">Connect on LinkedIn &nearr;</a>
+
           <a class="button outline"
              href="https://github.com/nikianafu"
-             target="_blank" rel="noopener noreferrer">Explore GitHub &nearr;</a>
+             target="_blank"
+             rel="noopener noreferrer">Explore GitHub &nearr;</a>
         </div>
       </div>
     </section>
